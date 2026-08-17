@@ -1,5 +1,5 @@
 """
-Toy Recursive Self-Improvement Experiment
+Recursive Self-Improvement Experiment
 
 Question:
     Does recursive self-improvement continue to benefit from
@@ -7,8 +7,8 @@ Question:
 
 This is inspired by the recursive self-modification idea behind
 Gödel Machines / Gödel Agents / Darwin Gödel Machine, but is
-intentionally a small toy experiment rather than an implementation
-of those systems.
+intentionally a focused benchmark experiment rather than a full
+implementation of those complex systems.
 """
 
 import copy

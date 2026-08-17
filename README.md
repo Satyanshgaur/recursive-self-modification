@@ -1,4 +1,4 @@
-# Toy Recursive Self-Improvement Experiment
+# Recursive Self-Improvement Experiment
 
 > **Research Question:**  
 > *Does recursive self-improvement continue to improve when we give the same self-modifying agent increasingly large computational budgets?*
@@ -63,7 +63,7 @@ Given a budget (e.g., 100, 500, 2,000, or 10,000 function evaluations):
 1. Starts at $x = 0.0$ (`best_reward = -49.0`).
 2. Iterates in batches of size `strategy.candidates`:
    * **Global Exploration:** With probability `strategy.exploration`, samples $x \sim \text{Uniform}(-20, 20)$.
-   * **Local Exploitation:** Otherwise, samples $x \sim \mathcal{N}(\text{best\_x}, \text{step\_size})$.
+   * **Local Exploitation:** Otherwise, samples $x \sim \mathcal{N}(x_{\text{best}}, \sigma^2)$ with $\sigma =$ `strategy.step_size`.
 3. Tracks and returns the best $x$ and highest reward found within the computational limit.
 
 ### D. Self-Modification & Meta-Mutation (`mutate(strategy)`)
@@ -162,4 +162,4 @@ Reward                                Reward                             Reward 
 > **Scientific Scope:** This benchmark demonstrates that within a controlled resource-bounded environment, recursive self-improvement exhibits quantifiable diminishing returns governed by search-space geometry and evaluation budgets. It does not prove fundamental physical limits on intelligence.
 
 ### Next Step: LLM Code-Patching Self-Modifying Agents
-In this toy version, mutations are selected from a predefined hyperparameter table. The next evolutionary step is to provide the agent with its own Python source file and let an LLM propose **arbitrary code modifications to its search algorithm**, verified against an immutable evaluation harness.
+In this initial version, mutations are selected from a predefined hyperparameter table. The next evolutionary step is to provide the agent with its own Python source file and let an LLM propose **arbitrary code modifications to its search algorithm**, verified against an immutable evaluation harness.
